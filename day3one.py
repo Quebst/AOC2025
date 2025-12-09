@@ -1,0 +1,45 @@
+# AOC2025 - Day 3 - Part 1
+# 20077272987
+
+raw_data = """987654321111111
+811111111111119
+234234234234278
+818181911112111"""
+
+
+def main():
+    print("Starting Main")
+    with open("input.txt", encoding="utf-8") as f:
+        read_data = f.read()
+
+    batteries = read_data.splitlines()
+    total = 0
+    for battery in batteries:
+        total += int(max_voltage(battery))
+
+    print(f"Total voltage is {total}")
+
+
+# find leftmost high number, cannot be last digit
+# second digit is highest to the right of the left
+def max_voltage(battery):
+
+    index = 0
+    right = "0"
+    possibles = battery[:-1]
+
+    char = max(possibles)
+    index = possibles.index(char)
+    left = battery[index]
+
+    for char in battery[index + 1 :]:
+        if char > right:
+            right = char
+
+    power = f"{left+right}"
+    # print(f"Battery {battery} max voltage is {power}")
+    return power
+
+
+if __name__ == "__main__":
+    main()
